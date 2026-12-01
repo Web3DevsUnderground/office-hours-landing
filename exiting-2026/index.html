@@ -23,7 +23,7 @@ fbq('init','1438197431604878');
 fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438197431604878&ev=PageView&noscript=1"></noscript>
-<!-- Exiting-2026-Landing-Page-v1.3 · 1 Dec 2026 (v1.3: Tal Zackon shown · v1.2: LinkedIn photos for all speakers, LinkedIn buttons for Tal and Avital · v1.1: Avishay title) · Web3 Devs Underground
+<!-- Exiting-2026-Landing-Page-v1.4 · 1 Dec 2026 (v1.4: a "to be announced" seat visible in each panel · v1.3: Tal Zackon shown · v1.2: LinkedIn photos for all speakers, LinkedIn buttons for Tal and Avital · v1.1: Avishay title) · Web3 Devs Underground
      Format copied from Office-Hours-Landing-Page-v4.13 (same brand tokens, hero, event card, host-style speaker cards, FAQ, partner strip, HE default + English button).
      Edit only the block marked EDIT HERE at the top of the <script>: SHOW_TAL, SPEAKERS, PARTNERS, LUMA, BANNER.
      Preview switches: ?tal=1 shows Tal even while SHOW_TAL is false · ?lang=en opens in English. -->
@@ -121,6 +121,8 @@ section{padding:48px 0;border-top:1px solid var(--ring)}
 .soc:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .soc .ar{font-weight:400;opacity:.85}
 .tba{margin-top:14px;font-size:15px;color:var(--ink2)}
+.host.tbac{border-style:dashed;border-color:var(--ring2);background:transparent}
+.avatar.tbav{background:var(--panel2);color:var(--ink2);font-size:28px}
 /* agenda */
 .sched{display:grid;gap:10px;max-width:760px}
 .row{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--panel);border:1px solid var(--ring);border-radius:var(--rs);padding:16px 18px;align-items:baseline}
@@ -307,8 +309,8 @@ const SPEAKERS = [
   { panel: 2, role: "spk", name: "Avishay Yanai", name_he: "אבישי ינאי", title: "Co-Founder & CEO, Soda Labs", title_he: "מייסד-שותף ומנכ״ל, Soda Labs", photo: "/exiting-2026/photo-avishay-yanai-v1.0.jpg", initials: "AY", linkedin: "https://www.linkedin.com/in/avishay-yanai/", show: true },
 ];
 const PANELS = {
-  1: { he: "יזמים שעשו אקזיט: לבנות, לגייס ולמכור בפינטק ובקריפטו", en: "Founders who exited: building, raising and selling in fintech and crypto", t: "18:50" },
-  2: { he: "הגיוסים הגדולים של 2026, ומה צפוי ב־2027", en: "The biggest raises of 2026, and what comes in 2027", t: "19:20" },
+  1: { he: "יזמים שעשו אקזיט: לבנות, לגייס ולמכור בפינטק ובקריפטו", en: "Founders who exited: building, raising and selling in fintech and crypto", t: "18:50", tba: 1 },
+  2: { he: "הגיוסים הגדולים של 2026, ומה צפוי ב־2027", en: "The biggest raises of 2026, and what comes in 2027", t: "19:20", tba: 1 },
 };
 /* ===================================== */
 const I18N_EN = {
@@ -352,8 +354,8 @@ const I18N_EN = {
 };
 const I18N_HE = {}; document.querySelectorAll("[data-i18n]").forEach(el => { I18N_HE[el.dataset.i18n] = el.innerHTML; });
 const T = {
-  he: { mod: "מנחה", spk: "דובר", panel: n => `פאנל ${n}`, onLi: n => `${n} ב-LinkedIn`, pg: { org: "בהפקת", collab: "בשיתוף", spon: "שותפים" }, langBtn: "English", langBtnLang: "en", title: "Exiting 2026 · יום ד׳ 30.12.2026 · תל אביב" },
-  en: { mod: "Moderator", spk: "Speaker", panel: n => `Panel ${n}`, onLi: n => `${n} on LinkedIn`, pg: { org: "Organized by", collab: "In collaboration with", spon: "Partners" }, langBtn: "עברית", langBtnLang: "he", title: "Exiting 2026 · Wed 30 Dec 2026 · Tel Aviv" }
+  he: { mod: "מנחה", spk: "דובר", tba: "יוכרז בקרוב", tbaSub: "דובר נוסף בפאנל", panel: n => `פאנל ${n}`, onLi: n => `${n} ב-LinkedIn`, pg: { org: "בהפקת", collab: "בשיתוף", spon: "שותפים" }, langBtn: "English", langBtnLang: "en", title: "Exiting 2026 · יום ד׳ 30.12.2026 · תל אביב" },
+  en: { mod: "Moderator", spk: "Speaker", tba: "To be announced", tbaSub: "One more speaker on this panel", panel: n => `Panel ${n}`, onLi: n => `${n} on LinkedIn`, pg: { org: "Organized by", collab: "In collaboration with", spon: "Partners" }, langBtn: "עברית", langBtnLang: "he", title: "Exiting 2026 · Wed 30 Dec 2026 · Tel Aviv" }
 };
 const Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(); } })();
 const showTal = SHOW_TAL || Q.get("tal") === "1";
@@ -380,12 +382,18 @@ function card(s, t) {
     ${s.linkedin ? `<div class="links2"><a class="soc" href="${s.linkedin}" target="_blank" rel="noopener" aria-label="${esc(t.onLi(nm))}">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></div>` : ""}
   </div>`;
 }
+/* v1.4: "to be announced" seats (PANELS[n].tba) stay visible in every panel until filled. */
+function tbaCard(t) {
+  return `<div class="host tbac"><span class="badge">${t.spk}</span>
+    <div class="top"><div class="avatar tbav" aria-hidden="true">?</div>
+    <div><h4>${t.tba}</h4><div class="title">${t.tbaSub}</div></div></div></div>`;
+}
 function renderPanels() {
   const t = T[LANG];
   document.getElementById("panelList").innerHTML = Object.keys(PANELS).map(n => {
     const p = PANELS[n], list = SPEAKERS.filter(s => String(s.panel) === n && visible(s));
     return `<div class="panel"><div class="ph"><span class="pn">${t.panel(n)}</span><span class="pt" dir="ltr">${p.t}</span><h3>${esc(p[LANG])}</h3></div>
-      <div class="hosts">${list.map(s => card(s, t)).join("")}</div></div>`;
+      <div class="hosts">${list.map(s => card(s, t)).join("")}${Array.from({ length: p.tba || 0 }, () => tbaCard(t)).join("")}</div></div>`;
   }).join("");
 }
 function renderPartners() {
