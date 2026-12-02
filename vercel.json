@@ -1,4 +1,45 @@
-{ "cleanUrls": true,
-  "rewrites": [ { "source": "/og.jpg", "destination": "/api/og" } ],
-  "functions": { "api/og.js": { "includeFiles": "og/**" } },
-  "headers": [ { "source": "/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=300" } ] } ] }
+{
+ "cleanUrls": true,
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "exiting2026.web3devs.org"
+    }
+   ],
+   "destination": "/exiting-2026"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "exiting.web3devs.org"
+    }
+   ],
+   "destination": "/exiting-2026"
+  },
+  {
+   "source": "/og.jpg",
+   "destination": "/api/og"
+  }
+ ],
+ "functions": {
+  "api/og.js": {
+   "includeFiles": "og/**"
+  }
+ },
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=300"
+    }
+   ]
+  }
+ ]
+}
