@@ -23,7 +23,7 @@ fbq('init','1438197431604878');
 fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438197431604878&ev=PageView&noscript=1"></noscript>
-<!-- Exiting-2026-Landing-Page-v2.1 · 2 Dec 2026 (v2.1: bartender name fixed to Gurami Sepiashvili · v2.0: Ronen Assia added to panel 2 · v1.9: master positioning line as hero tagline, cocktails by Gurami Sepiashvili · v1.8: new positive, high-end event description · v1.7: doors 17:30 for early mingling · v1.6: sharper Gornitzky logo · v1.5: Team8 + Gornitzky logos · v1.4: a "to be announced" seat visible in each panel · v1.3: Tal Zackon shown · v1.2: LinkedIn photos for all speakers, LinkedIn buttons for Tal and Avital · v1.1: Avishay title) · Web3 Devs Underground
+<!-- Exiting-2026-Landing-Page-v2.2 · 2 Dec 2026 (v2.2: company logos on speaker cards, Hub venue and food photos · v2.1: bartender name fixed to Gurami Sepiashvili · v2.0: Ronen Assia added to panel 2 · v1.9: master positioning line as hero tagline, cocktails by Gurami Sepiashvili · v1.8: new positive, high-end event description · v1.7: doors 17:30 for early mingling · v1.6: sharper Gornitzky logo · v1.5: Team8 + Gornitzky logos · v1.4: a "to be announced" seat visible in each panel · v1.3: Tal Zackon shown · v1.2: LinkedIn photos for all speakers, LinkedIn buttons for Tal and Avital · v1.1: Avishay title) · Web3 Devs Underground
      Format copied from Office-Hours-Landing-Page-v4.13 (same brand tokens, hero, event card, host-style speaker cards, FAQ, partner strip, HE default + English button).
      Edit only the block marked EDIT HERE at the top of the <script>: SHOW_TAL, SPEAKERS, PARTNERS, LUMA, BANNER.
      Preview switches: ?tal=1 shows Tal even while SHOW_TAL is false · ?lang=en opens in English. -->
@@ -122,6 +122,14 @@ section{padding:48px 0;border-top:1px solid var(--ring)}
 .soc .ar{font-weight:400;opacity:.85}
 .tba{margin-top:14px;font-size:15px;color:var(--ink2)}
 .host.tbac{border-style:dashed;border-color:var(--ring2);background:transparent}
+.cologos{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:2px}
+.cologos img{height:20px;width:auto;max-width:120px;object-fit:contain;filter:brightness(0) invert(1);opacity:.88;display:block}
+.cologos img.tall{height:30px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gallery figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--ring);background:var(--panel)}
+.gallery img{width:100%;height:220px;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(0,0,0,.78);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+@media (max-width:720px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img{height:150px}}
 .avatar.tbav{background:var(--panel2);color:var(--ink2);font-size:28px}
 /* agenda */
 .sched{display:grid;gap:10px;max-width:760px}
@@ -242,6 +250,19 @@ footer .links a{color:var(--ink2)}
   </div>
 </section>
 
+<section id="venue">
+  <div class="wrap">
+    <h2 data-i18n="vn_h">המתחם</h2>
+    <p class="sub" data-i18n="vn_sub">כל הערב בקומת ה-Hub של Startup Nation Central: במה מקצועית מוקלטת, בר קוקטיילים ואוכל, הכל באותה קומה.</p>
+    <div class="gallery">
+      <figure><img src="/exiting-2026/venue-hub-stage-v1.0.jpg" alt="" loading="lazy"><figcaption data-i18n="vn1">הבמה</figcaption></figure>
+      <figure><img src="/exiting-2026/venue-hub-hall-v1.0.jpg" alt="" loading="lazy"><figcaption data-i18n="vn2">אולם ה-Hub</figcaption></figure>
+      <figure><img src="/exiting-2026/venue-hub-bar-v1.0.jpg" alt="" loading="lazy"><figcaption data-i18n="vn3">הבר</figcaption></figure>
+      <figure><img src="/exiting-2026/venue-hub-lounge-catering-v1.0.jpg" alt="" loading="lazy"><figcaption data-i18n="vn4">אוכל בלאונג׳</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="who">
   <div class="wrap">
     <h2 data-i18n="who_h">למי זה מתאים</h2>
@@ -302,12 +323,12 @@ const PARTNERS = [
 ];
 /* Speakers. show:false hides a card. title "" shows the org only. */
 const SPEAKERS = [
-  { panel: 1, role: "mod", name: "Shauli Rejwan", name_he: "שאולי רג׳ואן", title: "Founder, Web3 Devs Underground · Managing Partner, Masterkey VC", title_he: "מייסד Web3 Devs Underground · Managing Partner ב-Masterkey VC", photo: "/exiting-2026/photo-shauli-rejwan-v1.0.jpg", initials: "SR", linkedin: "https://www.linkedin.com/in/saul-shauli-rejwan/", show: true },
-  { panel: 1, role: "spk", name: "Adam Levi, Ph.D.", name_he: "אדם לוי, Ph.D.", title: "Co-founder, Backed Finance (acquired by Kraken)", title_he: "מייסד-שותף, Backed Finance (נרכשה על ידי Kraken)", photo: "/exiting-2026/photo-adam-levi-v1.1.jpg", initials: "AL", linkedin: "https://www.linkedin.com/in/leviadam/", show: true },
-  { panel: 1, role: "spk", name: "Tal Zackon", name_he: "טל זקון", title: "Co-founder & CEO, TRES Finance (acquired by Fireblocks)", title_he: "מייסד-שותף ומנכ״ל, TRES Finance (נרכשה על ידי Fireblocks)", photo: "/exiting-2026/photo-tal-zackon-v1.0.jpg", initials: "TZ", linkedin: "https://www.linkedin.com/in/talzackon/", show: "tal" },
-  { panel: 2, role: "mod", name: "Avital Haitovich", title: "Partner, Gornitzky", title_he: "Partner, גורניצקי", photo: "/exiting-2026/photo-avital-haitovich-v1.0.jpg", initials: "AH", linkedin: "https://www.linkedin.com/in/avital-haitovich-9a42b2239/", show: true },
+  { panel: 1, role: "mod", name: "Shauli Rejwan", name_he: "שאולי רג׳ואן", title: "Founder, Web3 Devs Underground · Managing Partner, Masterkey VC", title_he: "מייסד Web3 Devs Underground · Managing Partner ב-Masterkey VC", photo: "/exiting-2026/photo-shauli-rejwan-v1.0.jpg", initials: "SR", linkedin: "https://www.linkedin.com/in/saul-shauli-rejwan/", logos: [{ src: "/partners/logo-web3devs-underground-v1.0.png", alt: "Web3 Devs Underground", tall: 1 }, { src: "/partners/logo-masterkey-vc-v1.0.png", alt: "Masterkey VC" }], show: true },
+  { panel: 1, role: "spk", name: "Adam Levi, Ph.D.", name_he: "אדם לוי, Ph.D.", title: "Co-founder, Backed Finance (acquired by Kraken)", title_he: "מייסד-שותף, Backed Finance (נרכשה על ידי Kraken)", photo: "/exiting-2026/photo-adam-levi-v1.1.jpg", initials: "AL", linkedin: "https://www.linkedin.com/in/leviadam/", logos: [{ src: "/partners/co/logo-backed-v1.0.svg", alt: "Backed" }, { src: "/partners/co/logo-kraken-v1.0.svg", alt: "Kraken" }], show: true },
+  { panel: 1, role: "spk", name: "Tal Zackon", name_he: "טל זקון", title: "Co-founder & CEO, TRES Finance (acquired by Fireblocks)", title_he: "מייסד-שותף ומנכ״ל, TRES Finance (נרכשה על ידי Fireblocks)", photo: "/exiting-2026/photo-tal-zackon-v1.0.jpg", initials: "TZ", linkedin: "https://www.linkedin.com/in/talzackon/", logos: [{ src: "/partners/co/logo-tres-finance-v1.0.svg", alt: "TRES Finance" }, { src: "/partners/co/logo-fireblocks-v1.0.svg", alt: "Fireblocks" }], show: "tal" },
+  { panel: 2, role: "mod", name: "Avital Haitovich", title: "Partner, Gornitzky", title_he: "Partner, גורניצקי", photo: "/exiting-2026/photo-avital-haitovich-v1.0.jpg", initials: "AH", linkedin: "https://www.linkedin.com/in/avital-haitovich-9a42b2239/", logos: [{ src: "/partners/logo-gornitzky-white-v1.1.png", alt: "Gornitzky", tall: 1 }], show: true },
   { panel: 2, role: "spk", name: "Avishay Yanai", name_he: "אבישי ינאי", title: "Co-Founder & CEO, Soda Labs", title_he: "מייסד-שותף ומנכ״ל, Soda Labs", photo: "/exiting-2026/photo-avishay-yanai-v1.0.jpg", initials: "AY", linkedin: "https://www.linkedin.com/in/avishay-yanai/", show: true },
-  { panel: 2, role: "spk", name: "Ronen Assia", name_he: "רונן אסיא", title: "Co-founder, eToro · Managing Partner, Team8 Fintech", title_he: "מייסד-שותף, eToro · Managing Partner ב-Team8 Fintech", photo: "/exiting-2026/photo-ronen-assia-v1.0.jpg", initials: "RA", linkedin: "https://www.linkedin.com/in/ronenassia/", show: true },
+  { panel: 2, role: "spk", name: "Ronen Assia", name_he: "רונן אסיא", title: "Co-founder, eToro · Managing Partner, Team8 Fintech", title_he: "מייסד-שותף, eToro · Managing Partner ב-Team8 Fintech", photo: "/exiting-2026/photo-ronen-assia-v1.0.jpg", initials: "RA", linkedin: "https://www.linkedin.com/in/ronenassia/", logos: [{ src: "/partners/co/logo-etoro-v1.0.svg", alt: "eToro" }, { src: "/partners/logo-team8-white-v1.0.png", alt: "Team8" }], show: true },
 ];
 const PANELS = {
   1: { he: "יזמים שעשו אקזיט: לבנות, לגייס ולמכור בפינטק ובקריפטו", en: "Founders who exited: building, raising and selling in fintech and crypto", t: "18:50", tba: 1 },
@@ -329,6 +350,8 @@ const I18N_EN = {
   ev_cta: "Apply on Luma →",
   panels_h: "On stage", panels_sub: "More speakers to be announced soon.",
   ag_h: "Agenda", ag_sub: "Times are approximate. The evening ends at 21:30.",
+  vn_h: "The venue", vn_sub: "The whole evening is on the Hub floor at Startup Nation Central: a proper recorded stage, the cocktail bar and the food, all on one floor.",
+  vn1: "The stage", vn2: "The Hub hall", vn3: "The bar", vn4: "Food in the lounge",
   ag1: "<b>Doors open</b> · early mingling and cocktails by Gurami Sepiashvili (Best Bartender in Israel 2019), come early",
   ag2: "<b>Welcome</b> · our partners and a New Year toast",
   ag3: "<b>2026 in 5 moments</b> · with Shauli Rejwan",
@@ -380,6 +403,7 @@ function card(s, t) {
     <span class="badge${s.role === "mod" ? " on" : ""}">${s.role === "mod" ? t.mod : t.spk}</span>
     <div class="top"><div class="avatar">${s.photo ? `<img src="${s.photo}" alt="${esc(s.name)}" loading="lazy" onerror="this.parentNode.textContent='${s.initials}'">` : s.initials}</div>
     <div><h4>${esc(nm)}</h4><div class="title">${esc(fld(s, "title"))}</div></div></div>
+    ${s.logos && s.logos.length ? `<div class="cologos">${s.logos.map(l => `<img src="${l.src}" alt="${esc(l.alt)}"${l.tall ? ' class="tall"' : ""} loading="lazy">`).join("")}</div>` : ""}
     ${s.linkedin ? `<div class="links2"><a class="soc" href="${s.linkedin}" target="_blank" rel="noopener" aria-label="${esc(t.onLi(nm))}">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></div>` : ""}
   </div>`;
 }
