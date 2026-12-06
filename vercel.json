@@ -22,6 +22,16 @@
    "destination": "/exiting-2026"
   },
   {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "exiting2026.vercel.app"
+    }
+   ],
+   "destination": "/exiting-2026"
+  },
+  {
    "source": "/og.jpg",
    "destination": "/api/og"
   }
