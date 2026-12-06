@@ -23,7 +23,7 @@ fbq('init','1438197431604878');
 fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438197431604878&ev=PageView&noscript=1"></noscript>
-<!-- Exiting-2026-Landing-Page-v2.4 · 6 Dec 2026 (v2.4: Soda Labs and Altshuler Shaham added as partners · v2.3: Soda Labs logo for Avishay · v2.2: company logos on speaker cards, Hub venue and food photos · v2.1: bartender name fixed to Gurami Sepiashvili · v2.0: Ronen Assia added to panel 2 · v1.9: master positioning line as hero tagline, cocktails by Gurami Sepiashvili · v1.8: new positive, high-end event description · v1.7: doors 17:30 for early mingling · v1.6: sharper Gornitzky logo · v1.5: Team8 + Gornitzky logos · v1.4: a "to be announced" seat visible in each panel · v1.3: Tal Zackon shown · v1.2: LinkedIn photos for all speakers, LinkedIn buttons for Tal and Avital · v1.1: Avishay title) · Web3 Devs Underground
+<!-- Exiting-2026-Landing-Page-v2.5 · 6 Dec 2026 (v2.5: Altshuler Shaham logo · v2.4: Soda Labs and Altshuler Shaham added as partners · v2.3: Soda Labs logo for Avishay · v2.2: company logos on speaker cards, Hub venue and food photos · v2.1: bartender name fixed to Gurami Sepiashvili · v2.0: Ronen Assia added to panel 2 · v1.9: master positioning line as hero tagline, cocktails by Gurami Sepiashvili · v1.8: new positive, high-end event description · v1.7: doors 17:30 for early mingling · v1.6: sharper Gornitzky logo · v1.5: Team8 + Gornitzky logos · v1.4: a "to be announced" seat visible in each panel · v1.3: Tal Zackon shown · v1.2: LinkedIn photos for all speakers, LinkedIn buttons for Tal and Avital · v1.1: Avishay title) · Web3 Devs Underground
      Format copied from Office-Hours-Landing-Page-v4.13 (same brand tokens, hero, event card, host-style speaker cards, FAQ, partner strip, HE default + English button).
      Edit only the block marked EDIT HERE at the top of the <script>: SHOW_TAL, SPEAKERS, PARTNERS, LUMA, BANNER.
      Preview switches: ?tal=1 shows Tal even while SHOW_TAL is false · ?lang=en opens in English. -->
@@ -80,6 +80,7 @@ header nav a{color:var(--ink2)} header nav a:hover{color:var(--ink);text-decorat
 .plogo{display:flex;align-items:center;justify-content:center;min-width:0;height:72px;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--ring2);color:var(--ink);font-weight:700;font-size:16px;text-align:center;line-height:1.2}
 .plogo:hover{border-color:var(--accent);text-decoration:none}
 .plogo:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.plogo img.tall{max-height:52px}
 .plogo img{max-height:42px;max-width:100%;width:auto;height:auto;display:block}
 /* sections */
 section{padding:48px 0;border-top:1px solid var(--ring)}
@@ -323,7 +324,7 @@ const PARTNERS = [
   { group: "collab", name: "Team8",                 url: "https://team8.vc",           logo: "/partners/logo-team8-white-v1.0.png" },
   { group: "collab", name: "Gornitzky",             url: "https://www.gornitzky.com",  logo: "/partners/logo-gornitzky-white-v1.1.png" },
   { group: "spon",   name: "Soda Labs",             url: "https://www.sodalabs.xyz",   logo: "/partners/co/logo-soda-labs-v1.0.svg" },
-  { group: "spon",   name: "Altshuler Shaham",      name_he: "אלטשולר שחם", url: "https://www.as-invest.co.il", logo: "" },
+  { group: "spon",   name: "Altshuler Shaham",      name_he: "אלטשולר שחם", url: "https://www.as-invest.co.il", logo: "/partners/logo-altshuler-shaham-white-v1.0.png", tall: 1 },
 ];
 /* Speakers. show:false hides a card. title "" shows the org only. */
 const SPEAKERS = [
@@ -427,7 +428,7 @@ function renderPanels() {
 }
 function renderPartners() {
   const t = T[LANG];
-  const tile = p => `<a class="plogo" href="${p.url}" target="_blank" rel="noopener" title="${esc(p.name)}">${p.logo ? `<img src="${p.logo}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(p.name)}'))">` : esc(LANG === "he" && p.name_he ? p.name_he : p.name)}</a>`;
+  const tile = p => `<a class="plogo" href="${p.url}" target="_blank" rel="noopener" title="${esc(p.name)}">${p.logo ? `<img src="${p.logo}"${p.tall ? ' class="tall"' : ""} alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(p.name)}'))">` : esc(LANG === "he" && p.name_he ? p.name_he : p.name)}</a>`;
   const grp = g => { const l = PARTNERS.filter(p => p.group === g); return l.length ? `<div class="pgroup ${g}"><div class="pl">${t.pg[g]}</div><div class="plogos">${l.map(tile).join("")}</div></div>` : ""; };
   document.getElementById("pgroups").innerHTML = ["org", "collab", "spon"].map(grp).join("");
 }
